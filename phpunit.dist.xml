@@ -44,10 +44,18 @@
         <!-- Directory containing the front controller (index.php) -->
         <const name="PUBLICPATH" value="./public/"/>
         <!-- Database configuration -->
-        <env name="database.tests.hostname" value="localhost"/>
-        <env name="database.tests.database" value="parkirku_up"/>
-        <env name="database.tests.username" value="root"/>
-        <env name="database.tests.password" value=""/>
-        <env name="database.tests.DBDriver" value="MySQLi"/>
+        <env name="database.tests.hostname" value="127.0.0.1" force="true"/>
+        <env name="database.tests.database" value="sipakup_ci4_fixture_t14_1" force="true"/>
+        <env name="database.tests.username" value="root" force="true"/>
+        <env name="database.tests.password" value="" force="true"/>
+        <env name="database.tests.DBDriver" value="MySQLi" force="true"/>
+
+        <env name="SIPAKUP_FIXTURE_CIVITAS_ID" value="TEST-CIV-001" force="true"/>
+        <env name="SIPAKUP_FIXTURE_MITRA_ID" value="TEST-MITRA-001" force="true"/>
+        <env name="SIPAKUP_FIXTURE_MANAGER_USERNAME" value="test_manager" force="true"/>
+        <env name="SIPAKUP_FIXTURE_FACULTY_A_USERNAME" value="test_faculty_a" force="true"/>
+        <env name="SIPAKUP_FIXTURE_FACULTY_B_USERNAME" value="test_faculty_b" force="true"/>
+        <env name="SIPAKUP_FIXTURE_MEMBER_PASSWORD" value="SipakupTest123!" force="true"/>
+        <env name="SIPAKUP_FIXTURE_ADMIN_PASSWORD" value="SipakupAdmin123!" force="true"/>
     </php>
 </phpunit>

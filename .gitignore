@@ -24,3 +24,6 @@ playwright-report/
 # Uploaded user profile photos are runtime data, not source assets.
 /public/assets/images/profiles/*
 !/public/assets/images/profiles/.gitkeep
+
+# Temporary test database fixtures
+/database/tmp/
