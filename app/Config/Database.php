@@ -26,16 +26,16 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
-        'username'     => '',
+        'hostname'     => '127.0.0.1',
+        'username'     => 'root',
         'password'     => '',
-        'database'     => '',
+        'database'     => 'sipakup',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,
         'DBDebug'      => true,
         'charset'      => 'utf8mb4',
-        'DBCollat'     => 'utf8mb4_general_ci',
+        'DBCollat'     => 'utf8mb4_unicode_ci',
         'swapPre'      => '',
         'encrypt'      => false,
         'compress'     => false,
@@ -193,6 +193,14 @@ class Database extends Config
     public function __construct()
     {
         parent::__construct();
+
+        $this->default = array_merge($this->default, [
+            'hostname' => env('DB_HOST', '127.0.0.1'),
+            'username' => env('DB_USER', 'root'),
+            'password' => env('DB_PASS', ''),
+            'database' => env('DB_NAME', 'sipakup'),
+            'port'     => (int) env('DB_PORT', 3306),
+        ]);
 
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that

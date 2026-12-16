@@ -1,0 +1,27 @@
+{
+  "name": "sipakup",
+  "version": "1.0.0",
+  "description": "SIPAKUP — Sistem Informasi Parkir Kendaraan Universitas Pancasila",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test:e2e": "playwright test tests/e2e/sipakup.spec.js --reporter=line --workers=1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siocongs/SIPAKUP.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/siocongs/SIPAKUP/issues"
+  },
+  "homepage": "https://github.com/siocongs/SIPAKUP",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

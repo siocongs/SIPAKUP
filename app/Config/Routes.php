@@ -3,33 +3,36 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Landing::index');
-// Halaman autentikasi
-$routes->get('/login/admin', 'Auth::loginAdmin');
-$routes->post('/login/admin', 'Auth::loginAdmin');
+$routes->get('/', 'Home::index');
+$routes->get('index.php', 'Home::index');
 
-$routes->get('/login/civitas', 'Auth::loginCivitas');
-$routes->post('/login/civitas', 'Auth::loginCivitas');
+$routes->match(['get', 'post'], 'auth/civitas', 'Auth::civitas');
+$routes->match(['get', 'post'], 'auth/mitra', 'Auth::mitra');
+$routes->match(['get', 'post'], 'auth/admin', 'Auth::admin');
+$routes->post('auth/logout', 'Auth::logout');
+$routes->get('auth/logout', 'Auth::legacyLogout');
 
-$routes->get('/login/mitra', 'Auth::loginMitra');
-$routes->post('/login/mitra', 'Auth::loginMitra');
+$routes->match(['get', 'post'], 'dashboard/civitas', 'MemberDashboard::civitas');
+$routes->match(['get', 'post'], 'dashboard/mitra', 'MemberDashboard::mitra');
+$routes->get('dashboard/faculty-admin', 'FacultyAdmin::index');
+$routes->match(['get', 'post'], 'dashboard/manager', 'Manager::index');
+$routes->get('reports', 'Reports::index');
+$routes->post('parking/operations', 'ParkingOperations::operate');
 
-$routes->get('/admin/dashboard', 'Admin::dashboard');
-$routes->get('admin/logout', 'Admin::logout');
-
-$routes->post('/admin/kendaraan/masuk', 'Admin::kendaraanMasuk');
-$routes->post('/admin/kendaraan/keluar', 'Admin::kendaraanKeluar');
-$routes->get('/admin/laporan', 'Admin::laporan');
-$routes->get('civitas/dashboard', 'Civitas::dashboard');
-$routes->post('civitas/profile', 'Civitas::updateProfile');
-$routes->get('civitas/logout', 'Civitas::logout');
-// Pengajuan kendaraan Civitas
-$routes->post('pengajuan-kendaraan/simpan', 'PengajuanKendaraan::simpan');
-$routes->post('admin/pengajuan/proses', 'Admin::prosesPengajuan');
-$routes->post('admin/kendaraan/keluar', 'Admin::kendaraanKeluar');
-$routes->post('admin/pengajuan/hapus', 'Admin::deletePengajuan');
-// Dashboard Mitra
-$routes->get('mitra/dashboard', 'Mitra::dashboard');
-$routes->get('mitra/logout', 'Mitra::logout');
-$routes->post('mitra/profil/update', 'Mitra::updateProfile');
-$routes->post('admin/profil/update', 'Admin::updateProfile');
+// Keep original PHP URLs routable through CI4's front controller. They are
+// aliases only; legacy PHP endpoint files are never included or executed.
+$routes->match(['get', 'post'], 'auth/login_civitas.php', 'Auth::civitas');
+$routes->match(['get', 'post'], 'auth/login_mitra.php', 'Auth::mitra');
+$routes->match(['get', 'post'], 'auth/login_admin.php', 'Auth::admin');
+$routes->post('auth/logout.php', 'Auth::logout');
+$routes->get('auth/logout.php', 'Auth::legacyLogout');
+$routes->match(['get', 'post'], 'dashboard/dashboard_civitas.php', 'MemberDashboard::civitas');
+$routes->match(['get', 'post'], 'dashboard/dashboard_mitra.php', 'MemberDashboard::mitra');
+$routes->get('dashboard/dashboard_admin.php', 'FacultyAdmin::index');
+$routes->match(['get', 'post'], 'dashboard/dashboard_manager.php', 'Manager::index');
+$routes->get('dashboard/laporan.php', 'Reports::index');
+$routes->get('laporan.php', 'Reports::index');
+$routes->match(['get', 'post'], 'actions/parking_operations.php', 'ParkingOperations::operate');
+$routes->match(['get', 'post'], 'actions/proses.php', 'Legacy::entry');
+$routes->match(['get', 'post'], 'actions/keluar.php', 'Legacy::exit');
+$routes->get('tools/tes_functions.php', 'Legacy::functionDemo');
