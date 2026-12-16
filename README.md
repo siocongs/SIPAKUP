@@ -1,4 +1,4 @@
-# Sistem Parkir Kendaraan (PARKIRKU)
+# Sistem Parkir Kendaraan Univeritas Pancasila (SIPAKUP)
 
 > Tugas Mata Kuliah Pemrograman Berbasis Web (PBW) — Kelompok 5
 
@@ -14,6 +14,7 @@ Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi 
 2. **Dheka Airlangga** (4524210027)
 3. **Farhan Ridwan Badhawi** (4524210037)
 4. **Muhamad Bachtiar** (4524210141)
+4. **Satrio Bagaskoro** (4524210125)
 
 ---
 
