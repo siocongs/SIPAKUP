@@ -1,50 +1,88 @@
 
 services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: sipakup-app
-    restart: unless-stopped
-
-    ports:
-      - "8088:80"
-
-    environment:
-      CI_ENVIRONMENT: production
-      app.baseURL: ${APP_BASE_URL}
-
-      DB_HOST: db
-      DB_PORT: 3306
-      DB_NAME: ${MYSQL_DATABASE}
-      DB_USER: ${MYSQL_USER}
-      DB_PASS: ${MYSQL_PASSWORD}
-
-    depends_on:
-      db:
-        condition: service_healthy
 
   db:
-    image: mysql:8.4
-    container_name: sipakup-db
+    image: mariadb:10.11
     restart: unless-stopped
 
     environment:
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
 
     volumes:
-      - sipakup-db-data:/var/lib/mysql
-      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - db_data:/var/lib/mysql
+
+    networks:
+      - internal-net
 
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 30s
 
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 128M
+
+    networks:
+      - internal-net
+      - proxy-net
+
+  web:
+    build: .
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      CI_ENVIRONMENT: production
+
+      # URL aplikasi
+      app.baseURL: ${APP_BASE_URL}
+
+      # Konfigurasi database native CodeIgniter
+      database.default.hostname: db
+      database.default.database: ${DB_DATABASE}
+      database.default.username: ${DB_USERNAME}
+      database.default.password: ${DB_PASSWORD}
+      database.default.DBDriver: MySQLi
+      database.default.port: 3306
+
+      # Kompatibilitas dengan constructor Database.php
+      # pada project SIPAKUP saat ini.
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_DATABASE}
+      DB_USER: ${DB_USERNAME}
+      DB_PASS: ${DB_PASSWORD}
+
+    networks:
+      - internal-net
+      - proxy-net
+
 volumes:
-  sipakup-db-data:
+  db_data:
+
+networks:
+  internal-net:
+    driver: bridge
+    internal: true
+
+  proxy-net:
+    external: true
+    name: proxy-net
