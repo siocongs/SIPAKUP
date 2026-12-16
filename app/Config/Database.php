@@ -200,6 +200,7 @@ class Database extends Config
             'password' => env('DB_PASS', ''),
             'database' => env('DB_NAME', 'sipakup'),
             'port'     => (int) env('DB_PORT', 3306),
+            'DBDebug'  => ENVIRONMENT !== 'production',
         ]);
 
         // Ensure that we always set the database group to 'tests' if
