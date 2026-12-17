@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libcurl4-openssl-dev \
+    libonig-dev \
     unzip \
     git \
     && rm -rf /var/lib/apt/lists/*
