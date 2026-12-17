@@ -16,14 +16,21 @@ RUN docker-php-ext-configure gd \
     --with-freetype \
     --with-jpeg
 
-RUN docker-php-ext-install -j$(nproc) \
-    intl \
-    mysqli \
-    pdo_mysql \
-    mbstring \
-    gd \
-    zip \
-    curl
+
+RUN docker-php-ext-install -j1 intl
+
+RUN docker-php-ext-install -j1 mysqli
+
+RUN docker-php-ext-install -j1 pdo_mysql
+
+RUN docker-php-ext-install -j1 mbstring
+
+RUN docker-php-ext-install -j1 gd
+
+RUN docker-php-ext-install -j1 zip
+
+RUN docker-php-ext-install -j1 curl
+    
 
 RUN a2enmod rewrite
 
